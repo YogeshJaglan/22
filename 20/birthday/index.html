@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Dancing Script', cursive;
+}
+
+body{
+  background:radial-gradient(circle at top,#6b003b,#2b0017);
+  color:#ffe6f2;
+  overflow-x:hidden;
+}
+
+/* AUDIO */
+audio{display:none}
+
+/* ================= LETTER POPUP ================= */
+#letter-screen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#3b001f,#120008);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+}
+
+.letter{
+  width:320px;
+  height:240px;
+  background:#8b004f;
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(255,105,180,.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-10px);}
+}
+
+.letter h3{font-size:24px;}
+
+.letter button{
+  margin-top:16px;
+  padding:12px 24px;
+  border:none;
+  border-radius:30px;
+  background:#ffd1e8;
+  color:#5a0030;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:17px;
+}
+
+/* ================= BACKGROUND PHOTOS ================= */
+.bg-photos{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.bg-photos img{
+  position:absolute;
+  top:50%;
+  width:140px;
+  height:200px;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 0 22px rgba(255,20,147,.45);
+}
+
+/* LEFT SIDE */
+.bg-photos img.left{
+  left:14%;
+  transform-origin:110px 0;
+}
+.bg-photos img.left:nth-child(1){animation:left1 36s linear infinite;}
+.bg-photos img.left:nth-child(2){animation:left2 44s linear infinite;}
+.bg-photos img.left:nth-child(3){animation:left3 52s linear infinite;}
+
+/* RIGHT SIDE */
+.bg-photos img.right{
+  right:14%;
+  transform-origin:-110px 0;
+}
+.bg-photos img.right:nth-child(4){animation:right1 38s linear infinite;}
+.bg-photos img.right:nth-child(5){animation:right2 46s linear infinite;}
+.bg-photos img.right:nth-child(6){animation:right3 54s linear infinite;}
+
+/* ORBITS */
+@keyframes left1{
+  from{transform:rotate(0deg) translateX(130px) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(130px) rotate(-360deg);}
+}
+@keyframes left2{
+  from{transform:rotate(0deg) translateX(190px) rotate(0deg);}
+  to{transform:rotate(-360deg) translateX(190px) rotate(360deg);}
+}
+@keyframes left3{
+  from{transform:rotate(0deg) translateX(250px) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(250px) rotate(-360deg);}
+}
+@keyframes right1{
+  from{transform:rotate(0deg) translateX(-130px) rotate(0deg);}
+  to{transform:rotate(-360deg) translateX(-130px) rotate(360deg);}
+}
+@keyframes right2{
+  from{transform:rotate(0deg) translateX(-190px) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(-190px) rotate(-360deg);}
+}
+@keyframes right3{
+  from{transform:rotate(0deg) translateX(-250px) rotate(0deg);}
+  to{transform:rotate(-360deg) translateX(-250px) rotate(360deg);}
+}
+
+/* ================= CONTENT ================= */
+.container{
+  padding:70px 12px;
+  max-width:360px;
+  margin:auto;
+}
+
+.card{
+  background:rgba(255,255,255,0.055);
+  backdrop-filter:blur(7px);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:36px;
+  box-shadow:0 0 26px rgba(255,105,180,.22);
+  transform:perspective(800px) rotateX(2.5deg);
+  z-index:1;
+}
+
+.card:active{
+  transform:scale(0.97);
+}
+
+h1,h2{
+  color:#ffb6d9;
+  margin-bottom:12px;
+}
+
+p{
+  line-height:1.85;
+  font-size:19px;
+}
+
+/* TYPING */
+.typing{
+  white-space:pre-line;
+  border-right:2px solid #ffd1e8;
+}
+
+/* VIDEO */
+video{
+  width:100%;
+  border-radius:16px;
+  margin-top:16px;
+  box-shadow:0 0 28px rgba(255,20,147,.45);
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+
+/* FINAL SCREEN */
+#final{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#7a0048,#1a000d);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:30;
+}
+
+#final h1{
+  font-size:54px;
+  color:#ffd1e8;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LETTER SCREEN -->
+<div id="letter-screen">
+  <div class="letter">
+    <h3>💌 A Letter</h3>
+    <button onclick="openLetter()">Open The Letter, My lovely Pillu</button>
+  </div>
+</div>
+
+<!-- BACKGROUND PHOTOS -->
+<div class="bg-photos">
+  <img src="photo1.jpg" class="left">
+  <img src="photo2.jpg" class="left">
+  <img src="photo3.jpg" class="left">
+  <img src="photo4.jpg" class="right">
+  <img src="photo5.jpg" class="right">
+  <img src="photo6.jpg" class="right">
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <div class="card">
+    <h1>Happy 22nd Birthday Bubu ❤️</h1>
+    <p class="typing" data-text="
+My love,
+today is not just your birthday.
+It is the day my heart thanks destiny
+for bringing you into my life.
+"></p>
+  </div>
+
+  <div class="card">
+    <h2>About Us 💖</h2>
+    <p class="typing" data-text="
+We fight.
+We misunderstand.
+Sometimes we hurt each other.
+But even then,
+my heart never leaves you.
+Because our love is real.
+"></p>
+  </div>
+
+  <div class="card">
+    <h2>Our Memory 🎥</h2>
+    <video id="video" controls playsinline>
+      <source src="memory.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="card">
+    <h2>One Promise ♾️</h2>
+    <p class="typing" data-text="
+No matter how many fights come,
+I promise to choose you.
+Again and Again.
+Every day Every Single Minute.
+I love You Shona.
+"></p>
+  </div>
+
+</div>
+
+<!-- FINAL -->
+<div id="final">
+  <h1>Always You ❤️</h1>
+</div>
+
+<script>
+const music=document.getElementById("music");
+const video=document.getElementById("video");
+
+function openLetter(){
+  document.getElementById("letter-screen").style.display="none";
+  music.play();
+  startTyping();
+}
+
+/* typing */
+function startTyping(){
+  document.querySelectorAll('.typing').forEach(el=>{
+    const text=el.getAttribute('data-text');
+    let i=0;
+    el.textContent='';
+    const timer=setInterval(()=>{
+      el.textContent+=text[i++];
+      if(i>=text.length) clearInterval(timer);
+    },30);
+  });
+}
+
+/* music fade on video */
+video.addEventListener("play",()=>{
+  let v=music.volume;
+  const fade=setInterval(()=>{
+    if(v>0.1){v-=0.1;music.volume=v;}
+    else clearInterval(fade);
+  },100);
+});
+video.addEventListener("ended",()=>music.volume=1);
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=18+Math.random()*20+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},450);
+
+/* final screen */
+setTimeout(()=>{
+  document.getElementById("final").style.display="flex";
+},90000);
+</script>
+
+</body>
+</html>
